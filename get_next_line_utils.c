@@ -6,49 +6,64 @@
 /*   By: odaoud <odaoud@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/19 20:19:49 by odaoud            #+#    #+#             */
-/*   Updated: 2026/10/19 20:19:49 by odaoud           ###   ########.fr       */
+/*   Updated: 2026/10/21 15:28:12 by odaoud           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-char    *get_one_line(char *buffer, char *reminder, int fd)
+char	*get_one_line(char *reminder)
 {
-	if ()
-		my_read(buffer, reminder, fd);
+	int	index;
+	char	*line;
 	
-		
+	if (!reminder[0])
+		return (NULL);
+	index = check_for_newline(reminder);
+	if (index == -1)
+		return (NULL);
+	else
+	{
+		line = malloc(sizeof(char *) * (index + 1));
+		ft_strlcat(line, reminder, 0);
+		free(reminder);
+		return (line);
+	}
 }
 
-int	check_for_newline(char *str)
+char	*check_for_newline(char *str)
 {
-	unsigned int	i;
+	int	i;
 
 	i = 0;
-	while ()
+	while (str[i] != '\0')
 	{
-		
+		if (str[i] == '\n')
+			return (i);
 	}
-	
-
+	return (-1);
 }
 
-void	my_read(char *buffer, char *reminder, int fd)
+char	*my_read(char *buffer, char *reminder, int fd)
 {
-	int actual_bits;
+	int	actual_bits;
+	char	*line;
 
-	actual_bits =  read(fd, buffer, BUFFER_SIZE);
+	line = get_one_line(reminder);
+	if (line)
+		retrun (line);
+	actual_bits = read(fd, buffer, BUFFER_SIZE);
 	if (actual_bits <= 0)
 	{
-		if (reminder)
-			return (get_one_line(reminder));
+		if (reminder[0])
+			//
 		return (NULL);
 	}
 	else
 	{
 		if (get_one_line(buffer, reminder))
 		{
-			
+
 		}
 	}
 }
