@@ -6,93 +6,109 @@
 /*   By: odaoud <odaoud@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/19 20:06:34 by odaoud            #+#    #+#             */
-/*   Updated: 2026/10/21 15:26:42 by odaoud           ###   ########.fr       */
+/*   Updated: 2026/10/24 17:51:59 by odaoud           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-char	*get_one_line(char *buffer, char *reminder)
+char    *get_one_line(char *bf, char **reminder)
 {
-	int	index;
+	int		index;
 	char	*line;
-	
-	if (!reminder[0] && !buffer[0])
+
+	line = NULL;
+	if ((!*reminder || !(*reminder)[0]) && (!bf || !bf[0]))
 		return (NULL);
-	index = check_for_newline(reminder);
+
+	if (*reminder && (*reminder)[0])
+		index = check_for_newline(*reminder);
+	else
+		index = -1;
+
 	if (index == -1)
 	{
-		if(buffer)
+		if (*reminder && (*reminder)[0])
 		{
-			index = check_for_newline(buffer);
+			line = ft_strlcat(line, *reminder, 0, ft_strlen(*reminder) - 1);
+			free(*reminder);
+			*reminder = NULL;
+		}
+		if (bf && bf[0])
+		{
+			index = check_for_newline(bf);
 			if (index == -1)
-				line = ft_strlcat(line, buffer, 0, ft_strlen(buffer) -1);
+			{
+				line = ft_strlcat(line, bf, 0, ft_strlen(bf) - 1);
+				bf[0] = '\0';
+			}
 			else
 			{
-				line = ft_strlcat(line, buffer, 0, index);
-				reminder = ft_strlcat(reminder, buffer, (index + 1), ft_strlen(buffer) - 1);
-				free(buffer);
+				line = ft_strlcat(line, bf, 0, index);
+				*reminder = ft_substr(bf, index + 1, ft_strlen(bf) - 1);
+				bf[0] = '\0';
 			}
 		}
-		else
-			line = ft_strlcat(line, reminder, 0, ft_strlen(reminder) - 1);
 	}
 	else
 	{
-		line = ft_strlcat(line, reminder, 0, index);
-		reminder = ft_strlcat(reminder, NULL, index, ft_strlen(reminder) - 1); 
+		line = ft_strlcat(line, *reminder, 0, index);
+		*reminder = ft_substr(*reminder, index + 1, ft_strlen(*reminder) - 1);
 	}
 	return (line);
 }
 
-char	*my_read(char *buffer, char *reminder, int fd)
+char	*my_read(char *bf, char **reminder, int fd)
 {
-	int	actual_bits;
+	int		actual_bits;
 	char	*line;
-	int	index;
 
-	line = get_one_line(buffer, reminder);
-	// if (check_for_newline(line) != -1)
-	// 	retrun (line);
-	// if (check_for_newline(line) == -1)
-	// {
-		while (check_for_newline(line) == -1)
+	line = get_one_line(bf, reminder);
+	while (check_for_newline(line) == -1)
+	{
+		actual_bits = read(fd, bf, BUFFER_SIZE);
+		if (actual_bits < 0)
 		{
-			actual_bits = read(fd, buffer, BUFFER_SIZE);
-			if (actual_bits <= 0)
+			if (*reminder)
 			{
-				if (reminder[0])
-					//
-				return (NULL);
+				free(*reminder);
+				*reminder = NULL;
 			}
-			else// read sucessfully 
-			{
-				buffer[actual_bits] = '\0';
-				line = get_one_line(buffer, reminder);
-				// if (check_for_newline(line) != -1)
-				// 	//return (line);
-				// 	break;
-			}
+			return (NULL);
 		}
-	//}
+		if (actual_bits == 0)
+			break ;
+		bf[actual_bits] = '\0';
+		line = get_one_line(bf, reminder);
+	}
 	return (line);
 }
 
 char	*get_next_line(int fd)
 {
-	char	*buffer;
+	char	*bf;
 	static char	*reminder;
+	char	*line;
 
-	if (!reminder)
-	{
-		reminder = malloc(sizeof(char) * (BUFFER_SIZE + 1));
-		if (!reminder)
-			return (NULL);
-	}
-	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
-	if (!buffer)
+	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	my_read(buffer, &reminder, fd);
 
-	free(buffer);
+	bf = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+	if (!bf)
+		return (NULL);
+	bf[0] = '\0';
+
+	line = my_read(bf, &reminder, fd);
+	free(bf);
+	if (!line || line[0] == '\0')
+	{
+		free(line);
+		if (reminder)
+		{
+			free(reminder);
+			reminder = NULL;
+		}
+		return (NULL);
+	}
+	return (line);
 }

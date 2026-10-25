@@ -6,7 +6,7 @@
 /*   By: odaoud <odaoud@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/19 20:07:09 by odaoud            #+#    #+#             */
-/*   Updated: 2026/10/19 20:07:09 by odaoud           ###   ########.fr       */
+/*   Updated: 2026/10/24 14:50:41 by odaoud           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,10 @@
 # include <stdlib.h>
 
 int	check_for_newline(char *str);
-unsigned int	ft_strlcat(char *dst, const char *src, unsigned int start, int end);
-static int	ft_strlen(const char *str);
+char	*ft_strlcat(char *dst, const char *src, int start, int end);
+int	ft_strlen(const char *str);
 char	*get_next_line(int fd);
+char    *ft_substr(char *s, unsigned int start, size_t len);
+
 
 #endif
