@@ -17,7 +17,7 @@ int	check_for_newline(char *str)
 	int	i;
 
 	i = 0;
-	while (str[i] != '\0')
+	while (str && str[i] != '\0')
 	{
 		if (str[i] == '\n')
 			return (i);
@@ -41,7 +41,7 @@ char	*ft_strlcat(char *dst, const char *src, int start, int end)
 	int					dst_len;
 	int					i;
 	int					j;
-	char				*res;
+	char		*res;
 
 	dst_len = ft_strlen(dst);
 	res = malloc(dst_len + (end - start + 1) + 1);
@@ -55,7 +55,7 @@ char	*ft_strlcat(char *dst, const char *src, int start, int end)
 		free(dst);
 	}
 	j = 0;
-	while (start + j <= end && src[start + j])
+	while (start + j <= end && src && src[start + j])
 	{
 		res[i + j] = src[start + j];
 		j++;
@@ -76,16 +76,16 @@ char	*ft_substr(char *s, unsigned int start, size_t end)
 	sub = (char *)malloc(((end - start) + 1) * sizeof(char));
 	if (!sub)
 	{
-		free(s);
+		//free(s);
 		return (NULL);
 	}
-	j = 0;
+		j = 0;
 	while (j + start <= end && s[start + j])
 	{
 		sub[j] = s[start + j];
 		j++;
 	}
 	sub[j] = '\0';
-	free(s);
+	//free(s);
 	return (sub);
 }

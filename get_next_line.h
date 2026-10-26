@@ -13,18 +13,17 @@
 #ifndef GET_NEXT_LINE_H
 # define GET_NEXT_LINE_H
 
-#ifndef BUFFER_SIZE
-# define BUFFER_SIZE 42
-#endif
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 42
+# endif
 
 # include <unistd.h>
 # include <stdlib.h>
 
-int	check_for_newline(char *str);
+int		check_for_newline(char *str);
 char	*ft_strlcat(char *dst, const char *src, int start, int end);
-int	ft_strlen(const char *str);
+int		ft_strlen(const char *str);
 char	*get_next_line(int fd);
-char    *ft_substr(char *s, unsigned int start, size_t len);
-
+char	*ft_substr(char *s, unsigned int start, size_t len);
 
 #endif

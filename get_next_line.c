@@ -12,48 +12,55 @@
 
 #include "get_next_line.h"
 
-char    *get_one_line(char *bf, char **reminder)
+static char	*handle_no_newline(char *line, char *bf, char **reminder)
+{
+	int	index;
+
+	if (*reminder && (*reminder)[0])
+	{
+		line = ft_strlcat(line, *reminder, 0, ft_strlen(*reminder) - 1);
+		free(*reminder);
+		*reminder = NULL;
+	}
+	if (bf && bf[0])
+	{
+		index = check_for_newline(bf);
+		if (index == -1)
+		{
+			line = ft_strlcat(line, bf, 0, ft_strlen(bf) - 1);
+			bf[0] = '\0';
+		}
+		else
+		{
+			line = ft_strlcat(line, bf, 0, index);
+			*reminder = ft_substr(bf, index + 1, ft_strlen(bf) - 1);
+			bf[0] = '\0';
+		}
+	}
+	return (line);
+}
+
+char	*get_one_line(char *bf, char **reminder)
 {
 	int		index;
 	char	*line;
+	char	*temp;
 
 	line = NULL;
 	if ((!*reminder || !(*reminder)[0]) && (!bf || !bf[0]))
 		return (NULL);
-
 	if (*reminder && (*reminder)[0])
 		index = check_for_newline(*reminder);
 	else
 		index = -1;
-
 	if (index == -1)
-	{
-		if (*reminder && (*reminder)[0])
-		{
-			line = ft_strlcat(line, *reminder, 0, ft_strlen(*reminder) - 1);
-			free(*reminder);
-			*reminder = NULL;
-		}
-		if (bf && bf[0])
-		{
-			index = check_for_newline(bf);
-			if (index == -1)
-			{
-				line = ft_strlcat(line, bf, 0, ft_strlen(bf) - 1);
-				bf[0] = '\0';
-			}
-			else
-			{
-				line = ft_strlcat(line, bf, 0, index);
-				*reminder = ft_substr(bf, index + 1, ft_strlen(bf) - 1);
-				bf[0] = '\0';
-			}
-		}
-	}
+		line = handle_no_newline(line, bf, reminder);
 	else
 	{
 		line = ft_strlcat(line, *reminder, 0, index);
+		temp = *reminder;
 		*reminder = ft_substr(*reminder, index + 1, ft_strlen(*reminder) - 1);
+		free(temp);
 	}
 	return (line);
 }
@@ -92,12 +99,10 @@ char	*get_next_line(int fd)
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-
 	bf = malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	if (!bf)
 		return (NULL);
 	bf[0] = '\0';
-
 	line = my_read(bf, &reminder, fd);
 	free(bf);
 	if (!line || line[0] == '\0')
