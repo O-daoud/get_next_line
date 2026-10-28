@@ -68,11 +68,11 @@ char	*ft_substr(char *s, unsigned int start, size_t end)
 {
 	char	*sub;
 	size_t	j;
-	size_t	s_len;
+	//size_t	s_len;
 
 	if (!s)
 		return (NULL);
-	s_len = ft_strlen(s);
+	//s_len = ft_strlen(s);
 	sub = (char *)malloc(((end - start) + 1) * sizeof(char));
 	if (!sub)
 	{
