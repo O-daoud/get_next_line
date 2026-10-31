@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line.h                                    :+:      :+:    :+:   */
+/*   get_next_line_bonus.h                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: odaoud <odaoud@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/28 23:31:27 by odaoud            #+#    #+#             */
-/*   Updated: 2026/10/28 23:31:27 by odaoud           ###   ########.fr       */
+/*   Created: 2026/10/31 17:09:49 by odaoud            #+#    #+#             */
+/*   Updated: 2026/10/31 17:13:42 by odaoud           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,8 @@
 
 # include <unistd.h>
 # include <stdlib.h>
-#include <stdio.h>
+# include <stdio.h>
+
 char	*get_next_line(int fd);
 
 int		check_for_newline(char *str);

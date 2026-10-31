@@ -1,43 +1,43 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line.c                                    :+:      :+:    :+:   */
+/*   get_next_line_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: odaoud <odaoud@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/28 23:08:56 by odaoud            #+#    #+#             */
-/*   Updated: 2026/10/28 23:08:56 by odaoud           ###   ########.fr       */
+/*   Created: 2026/10/31 17:02:16 by odaoud            #+#    #+#             */
+/*   Updated: 2026/10/31 17:13:51 by odaoud           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "get_next_line_bonus.h"
 
-char    *extract_line(char *rem)
+char	*extract_line(char *rem)
 {
-        int		index;
-        char	*line;
-        
+	int		index;
+	char	*line;
+
 	if (!rem || !rem[0])
-                return (NULL);
-        index = check_for_newline(rem);
-        if (index == -1)
-                line = ft_substr(rem, 0, ft_strlen(rem));
-        else
-                line = ft_substr(rem, 0, index + 1);
-        return (line);
+		return (NULL);
+	index = check_for_newline(rem);
+	if (index == -1)
+		line = ft_substr(rem, 0, ft_strlen(rem));
+	else
+		line = ft_substr(rem, 0, index + 1);
+	return (line);
 }
 
 char	*update_rem(char *rem)
 {
 	int		index;
-        char	*new_rem;
-        
+	char	*new_rem;
+
 	if (!rem || !rem[0])
-                return (NULL);
+		return (NULL);
 	index = check_for_newline(rem);
-        if (index == -1)
+	if (index == -1)
 	{
-                free(rem);
+		free(rem);
 		return (NULL);
 	}
 	new_rem = ft_substr(rem, index + 1, ft_strlen(rem) - (index + 1));
@@ -47,13 +47,13 @@ char	*update_rem(char *rem)
 		free(new_rem);
 		return (NULL);
 	}
-	return (new_rem);	
+	return (new_rem);
 }
 
 char	*read_and_store(int fd, char *rem)
 {
 	char	*buffer;
-	int 		bytes_read;
+	int		bytes_read;
 
 	buffer = malloc(BUFFER_SIZE + 1);
 	if (!buffer)
@@ -68,28 +68,28 @@ char	*read_and_store(int fd, char *rem)
 			return (NULL);
 		}
 		if (bytes_read == 0)
-			break;
+			break ;
 		buffer[bytes_read] = '\0';
 		rem = ft_strjoin(rem, buffer);
 	}
 	free(buffer);
-	return(rem);
+	return (rem);
 }
 
-char    *get_next_line(int fd)
+char	*get_next_line(int fd)
 {
-    static char *rem;
-    char        *line;
+	static char	*rem[2000];
+	char		*line;
 
-    if (fd < 0 || BUFFER_SIZE <= 0)
-        return (NULL);
+	if (fd < 0 || BUFFER_SIZE <= 0)
+		return (NULL);
 
-    rem = read_and_store(fd, rem);
-    if (!rem)
-        return (NULL);
+	rem[fd] = read_and_store(fd, rem[fd]);
+	if (!rem[fd])
+		return (NULL);
 
-    line = extract_line(rem);
-    rem = update_rem(rem);
+	line = extract_line(rem[fd]);
+	rem[fd] = update_rem(rem[fd]);
 
-    return (line);
+	return (line);
 }

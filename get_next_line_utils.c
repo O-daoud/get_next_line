@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: odaoud <odaoud@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/19 20:19:49 by odaoud            #+#    #+#             */
-/*   Updated: 2026/10/24 17:49:02 by odaoud           ###   ########.fr       */
+/*   Created: 2026/10/28 23:08:58 by odaoud            #+#    #+#             */
+/*   Updated: 2026/10/31 16:59:00 by odaoud           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,9 +26,9 @@ int	check_for_newline(char *str)
 	return (-1);
 }
 
-int	ft_strlen(const char *str)
+size_t	ft_strlen(const char *str)
 {
-	int	i;
+	size_t	i;
 
 	i = 0;
 	while (str && str[i])
@@ -36,56 +36,58 @@ int	ft_strlen(const char *str)
 	return (i);
 }
 
-char	*ft_strlcat(char *dst, const char *src, int start, int end)
+char	*ft_strjoin(char *s1, char const *s2)
 {
-	int					dst_len;
-	int					i;
-	int					j;
-	char		*res;
+	char	*res;
+	size_t	i;
+	size_t	j;
 
-	dst_len = ft_strlen(dst);
-	res = malloc(dst_len + (end - start + 1) + 1);
+	if (!s1 && !s2)
+		return (NULL);
+	res = malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 1));
 	if (!res)
 		return (NULL);
-	i = -1;
-	if (dst)
+	i = 0;
+	while (s1 && s1[i])
 	{
-		while (dst[++i])
-			res[i] = dst[i];
-		free(dst);
+		res[i] = s1[i];
+		i++;
 	}
 	j = 0;
-	while (start + j <= end && src && src[start + j])
+	while (s2 && s2[j])
 	{
-		res[i + j] = src[start + j];
+		res[i + j] = s2[j];
 		j++;
 	}
 	res[i + j] = '\0';
+	free((char *)s1);
 	return (res);
 }
 
-char	*ft_substr(char *s, unsigned int start, size_t end)
+char	*ft_substr(char *s, unsigned int start, size_t len)
 {
 	char	*sub;
-	size_t	j;
-	//size_t	s_len;
+	size_t	i;
 
 	if (!s)
 		return (NULL);
-	//s_len = ft_strlen(s);
-	sub = (char *)malloc(((end - start) + 1) * sizeof(char));
+	if (start >= ft_strlen(s))
+	{
+		sub = malloc(1);
+		if (!sub)
+			return (NULL);
+		sub[0] = '\0';
+		return (sub);
+	}
+	sub = malloc((len + 1));
 	if (!sub)
-	{
-		//free(s);
 		return (NULL);
-	}
-		j = 0;
-	while (j + start <= end && s[start + j])
+	i = 0;
+	while (i < len && s[start + i])
 	{
-		sub[j] = s[start + j];
-		j++;
+		sub[i] = s[start + i];
+		i++;
 	}
-	sub[j] = '\0';
-	//free(s);
+	sub[i] = '\0';
 	return (sub);
 }

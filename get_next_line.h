@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: odaoud <odaoud@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/19 20:07:09 by odaoud            #+#    #+#             */
-/*   Updated: 2026/10/24 14:50:41 by odaoud           ###   ########.fr       */
+/*   Created: 2026/10/28 23:31:27 by odaoud            #+#    #+#             */
+/*   Updated: 2026/10/31 17:10:02 by odaoud           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,11 +19,18 @@
 
 # include <unistd.h>
 # include <stdlib.h>
+# include <stdio.h>
+
+char	*get_next_line(int fd);
 
 int		check_for_newline(char *str);
-char	*ft_strlcat(char *dst, const char *src, int start, int end);
-int		ft_strlen(const char *str);
-char	*get_next_line(int fd);
+size_t	ft_strlen(const char *str);
+
+char	*ft_strjoin(char *s1, const char *s2);
 char	*ft_substr(char *s, unsigned int start, size_t len);
+
+char	*extract_line(char *rem);
+char	*update_stash(char *rem);
+char	*read_and_store(int fd, char *rem);
 
 #endif

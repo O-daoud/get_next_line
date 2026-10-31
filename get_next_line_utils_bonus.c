@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line_utils.c                              :+:      :+:    :+:   */
+/*   get_next_line_utils_bonus.c                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: odaoud <odaoud@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/28 23:08:58 by odaoud            #+#    #+#             */
-/*   Updated: 2026/10/28 23:08:58 by odaoud           ###   ########.fr       */
+/*   Created: 2026/10/31 16:57:20 by odaoud            #+#    #+#             */
+/*   Updated: 2026/10/31 17:12:32 by odaoud           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "get_next_line_bonus.h"
 
 int	check_for_newline(char *str)
 {
@@ -38,30 +38,30 @@ size_t	ft_strlen(const char *str)
 
 char	*ft_strjoin(char *s1, char const *s2)
 {
-    char	*res;
+	char	*res;
 	size_t	i;
-    size_t	j;
+	size_t	j;
 
-    if (!s1 && !s2)
-        return (NULL);
-    res = malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 1));
-    if (!res)
-        return (NULL);
-    i = 0;
-    while (s1 && s1[i])
+	if (!s1 && !s2)
+		return (NULL);
+	res = malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 1));
+	if (!res)
+		return (NULL);
+	i = 0;
+	while (s1 && s1[i])
 	{
-        res[i] = s1[i];
+		res[i] = s1[i];
 		i++;
 	}
 	j = 0;
-    while (s2 && s2[j])
+	while (s2 && s2[j])
 	{
-        res[i + j] = s2[j];
+		res[i + j] = s2[j];
 		j++;
 	}
 	res[i + j] = '\0';
-    free((char *)s1);
-    return (res);
+	free((char *)s1);
+	return (res);
 }
 
 char	*ft_substr(char *s, unsigned int start, size_t len)

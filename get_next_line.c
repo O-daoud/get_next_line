@@ -5,115 +5,91 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: odaoud <odaoud@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/19 20:06:34 by odaoud            #+#    #+#             */
-/*   Updated: 2026/10/24 17:51:59 by odaoud           ###   ########.fr       */
+/*   Created: 2026/10/28 23:08:56 by odaoud            #+#    #+#             */
+/*   Updated: 2026/10/31 17:01:53 by odaoud           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-static char	*handle_no_newline(char *line, char *bf, char **reminder)
-{
-	int	index;
-
-	if (*reminder && (*reminder)[0])
-	{
-		line = ft_strlcat(line, *reminder, 0, ft_strlen(*reminder) - 1);
-		free(*reminder);
-		*reminder = NULL;
-	}
-	if (bf && bf[0])
-	{
-		index = check_for_newline(bf);
-		if (index == -1)
-		{
-			line = ft_strlcat(line, bf, 0, ft_strlen(bf) - 1);
-			bf[0] = '\0';
-		}
-		else
-		{
-			line = ft_strlcat(line, bf, 0, index);
-			*reminder = ft_substr(bf, index + 1, ft_strlen(bf) - 1);
-			bf[0] = '\0';
-		}
-	}
-	return (line);
-}
-
-char	*get_one_line(char *bf, char **reminder)
+char	*extract_line(char *rem)
 {
 	int		index;
 	char	*line;
-	char	*temp;
 
-	line = NULL;
-	if ((!*reminder || !(*reminder)[0]) && (!bf || !bf[0]))
+	if (!rem || !rem[0])
 		return (NULL);
-	if (*reminder && (*reminder)[0])
-		index = check_for_newline(*reminder);
-	else
-		index = -1;
+	index = check_for_newline(rem);
 	if (index == -1)
-		line = handle_no_newline(line, bf, reminder);
+		line = ft_substr(rem, 0, ft_strlen(rem));
 	else
-	{
-		line = ft_strlcat(line, *reminder, 0, index);
-		temp = *reminder;
-		*reminder = ft_substr(*reminder, index + 1, ft_strlen(*reminder) - 1);
-		free(temp);
-	}
+		line = ft_substr(rem, 0, index + 1);
 	return (line);
 }
 
-char	*my_read(char *bf, char **reminder, int fd)
+char	*update_rem(char *rem)
 {
-	int		actual_bits;
-	char	*line;
+	int		index;
+	char	*new_rem;
 
-	line = get_one_line(bf, reminder);
-	while (check_for_newline(line) == -1)
+	if (!rem || !rem[0])
+		return (NULL);
+	index = check_for_newline(rem);
+	if (index == -1)
 	{
-		actual_bits = read(fd, bf, BUFFER_SIZE);
-		if (actual_bits < 0)
+		free(rem);
+		return (NULL);
+	}
+	new_rem = ft_substr(rem, index + 1, ft_strlen(rem) - (index + 1));
+	free(rem);
+	if (!new_rem || !new_rem[0])
+	{
+		free(new_rem);
+		return (NULL);
+	}
+	return (new_rem);
+}
+
+char	*read_and_store(int fd, char *rem)
+{
+	char	*buffer;
+	int		bytes_read;
+
+	buffer = malloc(BUFFER_SIZE + 1);
+	if (!buffer)
+		return (NULL);
+	while (check_for_newline(rem) == -1)
+	{
+		bytes_read = read(fd, buffer, BUFFER_SIZE);
+		if (bytes_read < 0)
 		{
-			if (*reminder)
-			{
-				free(*reminder);
-				*reminder = NULL;
-			}
+			free(buffer);
+			free(rem);
 			return (NULL);
 		}
-		if (actual_bits == 0)
+		if (bytes_read == 0)
 			break ;
-		bf[actual_bits] = '\0';
-		line = get_one_line(bf, reminder);
+		buffer[bytes_read] = '\0';
+		rem = ft_strjoin(rem, buffer);
 	}
-	return (line);
+	free(buffer);
+	return (rem);
 }
 
 char	*get_next_line(int fd)
 {
-	char	*bf;
-	static char	*reminder;
-	char	*line;
+	static char	*rem;
+	char		*line;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	bf = malloc(sizeof(char) * (BUFFER_SIZE + 1));
-	if (!bf)
+
+	rem = read_and_store(fd, rem);
+	if (!rem)
 		return (NULL);
-	bf[0] = '\0';
-	line = my_read(bf, &reminder, fd);
-	free(bf);
-	if (!line || line[0] == '\0')
-	{
-		free(line);
-		if (reminder)
-		{
-			free(reminder);
-			reminder = NULL;
-		}
-		return (NULL);
-	}
+
+	line = extract_line(rem);
+	rem = update_rem(rem);
+
 	return (line);
 }
