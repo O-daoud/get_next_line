@@ -6,7 +6,7 @@
 /*   By: odaoud <odaoud@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 23:08:56 by odaoud            #+#    #+#             */
-/*   Updated: 2026/10/31 17:01:53 by odaoud           ###   ########.fr       */
+/*   Updated: 2026/11/01 19:31:23 by odaoud           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ char	*update_rem(char *rem)
 char	*read_and_store(int fd, char *rem)
 {
 	char	*buffer;
-	int		bytes_read;
+	ssize_t	bytes_read;
 
 	buffer = malloc(BUFFER_SIZE + 1);
 	if (!buffer)
@@ -83,13 +83,10 @@ char	*get_next_line(int fd)
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-
 	rem = read_and_store(fd, rem);
 	if (!rem)
 		return (NULL);
-
 	line = extract_line(rem);
 	rem = update_rem(rem);
-
 	return (line);
 }

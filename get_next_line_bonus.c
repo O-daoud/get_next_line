@@ -6,7 +6,7 @@
 /*   By: odaoud <odaoud@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 17:02:16 by odaoud            #+#    #+#             */
-/*   Updated: 2026/10/31 17:13:51 by odaoud           ###   ########.fr       */
+/*   Updated: 2026/11/01 19:34:53 by odaoud           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,13 +83,10 @@ char	*get_next_line(int fd)
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-
 	rem[fd] = read_and_store(fd, rem[fd]);
 	if (!rem[fd])
 		return (NULL);
-
 	line = extract_line(rem[fd]);
 	rem[fd] = update_rem(rem[fd]);
-
 	return (line);
 }
